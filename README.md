@@ -10,6 +10,18 @@
 
 > **Estado: beta – procuram-se testadores.** Esta integração é recente. Foi testada automaticamente contra um router simulado e o Home Assistant 2026.10, mas ainda não em muitos routers reais. Se algo falhar, ou se tiver uma ideia, por favor [abra uma issue](https://github.com/nuno-carvalho/HA-MEO_fgw_router/issues). Veja [Reportar problemas](#reportar-problemas) para saber o que incluir.
 
+Testado em
+| Modelo      | Wi-Fi Standard        | Estado                 |
+| ----------- | --------------------- | ---------------------- |
+| `GR241AG`   | Wi-Fi 5 (802.11ac)    | ?                      |
+| `GR141DG`   | Wi-Fi 6 (802.11ax)    | ?                      |
+| `GR141IG`   | Wi-Fi 6 (802.11ax)    | OK                      |
+| `XSR151DK Fiber X`   | Wi-Fi 6     | ?                      |
+| `XSR240LNR Fiber X7`   | Wi-Fi 7 Triband    | ?                      |
+| `GR240NHR`   | Wi-Fi 7 Triband    | ?                      |
+
+
+
 ## O que faz
 
 O Meo fiberchannel liga-se ao router por **telnet**, executa o comando `lan/dhcp/show` e lê a tabela de concessões DHCP. Cada dispositivo ligado ao router (identificado pelo endereço MAC) passa a ter uma entidade `device_tracker`, que fica **em casa** (*home*) enquanto o router indicar a concessão como ativa e **fora de casa** (*not_home*) caso contrário. Pode depois associar esses dispositivos às **Pessoas** do Home Assistant, para saber quem está em casa.
