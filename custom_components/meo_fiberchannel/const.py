@@ -10,5 +10,4 @@ DEFAULT_PORT = 23
 DEFAULT_SCAN_INTERVAL = 2  # minutes
 DEFAULT_TRACK_NEW_DEVICES = False
 
-KNOWN_DEVICES_FILE = "known_devices.yaml"
 DHCP_COMMAND = "lan/dhcp/show"

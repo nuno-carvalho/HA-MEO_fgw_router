@@ -12,12 +12,12 @@
 
 ## O que faz
 
-O Meo fiberchannel liga-se ao router por **telnet**, executa o comando `lan/dhcp/show` e lê a tabela de concessões DHCP. Todos os dispositivos que o router conhece são listados no ficheiro `known_devices.yaml` do Home Assistant; aqueles que marcar com `track: true` passam a ser entidades `device_tracker`, que ficam **em casa** (*home*) enquanto o router indicar a concessão como ativa e **fora de casa** (*not_home*) caso contrário.
+O Meo fiberchannel liga-se ao router por **telnet**, executa o comando `lan/dhcp/show` e lê a tabela de concessões DHCP. Cada dispositivo ligado ao router (identificado pelo endereço MAC) passa a ter uma entidade `device_tracker`, que fica **em casa** (*home*) enquanto o router indicar a concessão como ativa e **fora de casa** (*not_home*) caso contrário. Pode depois associar esses dispositivos às **Pessoas** do Home Assistant, para saber quem está em casa.
 
-- Configuração feita inteiramente na interface do Home Assistant – sem editar o `configuration.yaml`.
+- Configuração feita inteiramente na interface do Home Assistant – sem editar ficheiros YAML.
 - Intervalo de atualização configurável (por omissão, 2 minutos).
-- Os novos dispositivos são descobertos automaticamente e adicionados ao `known_devices.yaml`.
-- As entidades aparecem e desaparecem quando altera o `track:` – sem reiniciar.
+- Todos os dispositivos do router são descobertos automaticamente; escolhe na interface quais quer seguir.
+- Novos dispositivos aparecem sozinhos quando se ligam ao router.
 - Atributos da entidade: endereço IP, endereço MAC e nome do equipamento.
 - Pede nova autenticação se a palavra-passe do router mudar.
 - Traduções em inglês e português.
@@ -31,9 +31,8 @@ O código está em [`custom_components/meo_fiberchannel`](custom_components/meo_
 | Ficheiro | Função |
 |---|---|
 | `router.py` | Cliente telnet, autenticação e leitura da tabela DHCP |
-| `known_devices.py` | Lê e atualiza o `known_devices.yaml` |
 | `coordinator.py` | Consulta o router no intervalo configurado |
-| `device_tracker.py` | Cria as entidades de seguimento |
+| `device_tracker.py` | Cria uma entidade de seguimento por dispositivo |
 | `config_flow.py` | Ecrãs de configuração, opções e nova autenticação |
 | `brand/` | Ícone mostrado no Home Assistant |
 
@@ -75,32 +74,40 @@ A instalação é feita através do **Marketplace** do Home Assistant:
 
 ### Escolher os dispositivos a seguir
 
-Logo após a configuração, a integração adiciona ao `known_devices.yaml` (na pasta de configuração do Home Assistant) todos os dispositivos listados pelo router, todos com `track: false`:
+Depois da configuração, a integração lista todos os dispositivos ligados ao router. Por omissão as entidades de cada dispositivo ficam **desativadas**; ative apenas as que quer seguir:
 
-```yaml
-50_91_e3_dd_9f_9d:
-  name: 50_91_e3_dd_9f_9d   # é usado o nome que o router indicar, se existir
-  mac: 50:91:E3:DD:9F:9D
-  icon:
-  picture:
-  track: false
-```
+1. Abra a integração **Meo fiberchannel** (*Definições > Dispositivos e serviços*). Aparece a lista de endereços MAC dos dispositivos ligados ao router.
+2. Selecione o dispositivo pretendido e escolha **Editar**. Pode dar-lhe um **nome**, definir a **área** e adicionar **etiquetas**.
+3. Na página do dispositivo, na secção **Diagnóstico**, aparece **1 entidade desativada**. Abra-a e **ative-a**.
 
-Edite o ficheiro e coloque `track: true` nos dispositivos que lhe interessam, alterando também o `name`, se quiser. Dentro de um intervalo de atualização aparece uma entidade `device_tracker` para cada um deles. Voltar a pôr `false` remove a entidade. As entradas existentes e qualquer outro conteúdo do ficheiro nunca são modificados.
+A entidade passa a mostrar **home** quando o dispositivo está ligado ao router e **not_home** quando não está.
 
-<!-- Captura de ecrã: ![known_devices.yaml](docs/images/known-devices.png) -->
-<!-- Captura de ecrã: ![Entidades device_tracker](docs/images/entities.png) -->
+<!-- Captura de ecrã: ![Lista de dispositivos](docs/images/devices.png) -->
+<!-- Captura de ecrã: ![Editar dispositivo](docs/images/edit-device.png) -->
+<!-- Captura de ecrã: ![Ativar a entidade](docs/images/enable-entity.png) -->
+
+### Associar a uma Pessoa
+
+Para saber quem está em casa, associe os dispositivos às pessoas do Home Assistant:
+
+1. Vá a **Definições > Pessoas**.
+2. Selecione a pessoa pretendida, ou crie uma nova.
+3. Em baixo, em **Selecione os dispositivos que pertencem a esta pessoa**, escolha as entidades que ativou.
+
+A partir daí, sempre que esse dispositivo estiver ligado ao router, a pessoa fica **Em casa** (*Home*). Se associar vários dispositivos à mesma pessoa, basta um deles estar ligado.
+
+<!-- Captura de ecrã: ![Pessoas](docs/images/person.png) -->
 
 ### Opções
 
 Prima **Configurar** no cartão da integração para alterar:
 
 - **Intervalo de atualização** (minutos, 1–60; por omissão 2).
-- **Seguir novos dispositivos por omissão** – quando ativo, os dispositivos novos são escritos com `track: true` em vez de `false`.
+- **Ativar novos dispositivos por omissão** – quando ativo, as entidades dos dispositivos novos são criadas já ativadas, em vez de desativadas. Por omissão está desligado, para só seguir o que escolher.
 
 ## Ícone
 
-O Home Assistant **2026.3** e posteriores carregam o ícone de uma integração a partir da respetiva pasta `brand/`, pelo que o ícone do Meo fiberchannel aparece ao adicionar a integração, na página *Dispositivos e serviços* e no cartão da integração, sem qualquer passo extra. Em versões mais antigas é mostrado um ícone genérico; a integração funciona da mesma forma.
+O ícone está em [`custom_components/meo_fiberchannel/brand`](custom_components/meo_fiberchannel/brand) (`icon.png` e `icon@2x.png`). O Home Assistant **2026.3** e posteriores carregam o ícone de uma integração a partir desta pasta, pelo que o ícone do Meo fiberchannel aparece ao adicionar a integração, na página *Dispositivos e serviços* e no cartão da integração, sem qualquer passo extra. Em versões mais antigas é mostrado um ícone genérico; a integração funciona da mesma forma.
 
 <!-- Captura de ecrã: ![Cartão da integração](docs/images/integration-card.png) -->
 
@@ -108,7 +115,8 @@ O Home Assistant **2026.3** e posteriores carregam o ícone de uma integração 
 
 - **Não é possível ligar** – confirme o IP, e se o telnet está ativo no router e acessível a partir do equipamento onde corre o Home Assistant.
 - **Utilizador ou palavra-passe inválidos** – use as credenciais de telnet, não a palavra-passe do Wi-Fi.
-- **Não aparecem dispositivos** – confirme que o `track: true` está definido no `known_devices.yaml` e aguarde um intervalo de atualização.
+- **Não aparece o estado de um dispositivo** – confirme que a respetiva entidade está **ativada** (ver [Escolher os dispositivos a seguir](#escolher-os-dispositivos-a-seguir)). Depois de ativar, pode demorar cerca de um minuto até a integração recarregar.
+- **Um dispositivo novo não aparece na lista** – só aparece depois de o router lhe atribuir uma concessão DHCP; aguarde um intervalo de atualização.
 - **Nomes longos aparecem cortados** – o router limita os nomes a 20 caracteres.
 - Ative o registo de depuração para ver o que o router devolve:
 

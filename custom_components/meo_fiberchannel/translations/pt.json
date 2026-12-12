@@ -37,10 +37,10 @@
         "title": "Opções do Meo fiberchannel",
         "data": {
           "scan_interval": "Intervalo de atualização (minutos)",
-          "track_new_devices": "Seguir novos dispositivos por omissão"
+          "track_new_devices": "Ativar novos dispositivos por omissão"
         },
         "data_description": {
-          "track_new_devices": "Os novos dispositivos são adicionados ao known_devices.yaml. Desligado, entram com track: false e ativa os que quiser."
+          "track_new_devices": "Desligado (recomendado), o seguimento de cada novo dispositivo é criado desativado e ativa os que quer seguir."
         }
       }
     }

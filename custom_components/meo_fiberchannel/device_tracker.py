@@ -4,11 +4,10 @@ from __future__ import annotations
 
 from homeassistant.components.device_tracker import ScannerEntity
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import CONF_TRACK_NEW_DEVICES, DEFAULT_TRACK_NEW_DEVICES
 from .coordinator import MeoConfigEntry, MeoFiberchannelCoordinator
 
 
@@ -17,35 +16,25 @@ async def async_setup_entry(
     entry: MeoConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Create trackers for devices marked ``track: true`` in known_devices.yaml."""
+    """Create one tracker per MAC address listed by the router.
+
+    Home Assistant disables these entities by default (the MAC is not known to
+    another integration); the user enables the ones to follow in the UI.
+    """
     coordinator = entry.runtime_data
-    tracked: set[str] = set()
+    known: set[str] = set()
 
     @callback
-    def _sync_entities() -> None:
-        wanted = {
-            mac for mac, known in coordinator.known_devices.items() if known.track
-        }
-
-        new = wanted - tracked
+    def _add_new_devices() -> None:
+        new = set(coordinator.data) - known
         if new:
-            tracked.update(new)
-            async_add_entities(MeoDeviceTracker(coordinator, mac) for mac in new)
+            known.update(new)
+            async_add_entities(
+                MeoDeviceTracker(coordinator, mac) for mac in sorted(new)
+            )
 
-        removed = tracked - wanted
-        if removed:
-            registry = er.async_get(hass)
-            for mac in removed:
-                # ScannerEntity uses the MAC address as its unique id.
-                entity_id = registry.async_get_entity_id(
-                    "device_tracker", DOMAIN, mac
-                )
-                if entity_id:
-                    registry.async_remove(entity_id)
-            tracked.difference_update(removed)
-
-    _sync_entities()
-    entry.async_on_unload(coordinator.async_add_listener(_sync_entities))
+    _add_new_devices()
+    entry.async_on_unload(coordinator.async_add_listener(_add_new_devices))
 
 
 class MeoDeviceTracker(CoordinatorEntity[MeoFiberchannelCoordinator], ScannerEntity):
@@ -56,21 +45,16 @@ class MeoDeviceTracker(CoordinatorEntity[MeoFiberchannelCoordinator], ScannerEnt
     def __init__(self, coordinator: MeoFiberchannelCoordinator, mac: str) -> None:
         super().__init__(coordinator)
         self._mac = mac
+        device = coordinator.data.get(mac)
+        self._attr_name = (device.hostname if device else "") or mac
 
     @property
     def entity_registry_enabled_default(self) -> bool:
-        """Enable by default.
-
-        ScannerEntity disables itself when the MAC is not known to another
-        integration. Here the user explicitly opted in with ``track: true``,
-        so the entity must always be enabled.
-        """
-        return True
-
-    @property
-    def name(self) -> str:
-        known = self.coordinator.known_devices.get(self._mac)
-        return known.name if known else self._mac
+        """Enable new devices automatically only if the user asked for it."""
+        options = self.coordinator.config_entry.options
+        if options.get(CONF_TRACK_NEW_DEVICES, DEFAULT_TRACK_NEW_DEVICES):
+            return True
+        return super().entity_registry_enabled_default
 
     @property
     def mac_address(self) -> str:

@@ -37,10 +37,10 @@
         "title": "Meo fiberchannel options",
         "data": {
           "scan_interval": "Update interval (minutes)",
-          "track_new_devices": "Track new devices by default"
+          "track_new_devices": "Enable new devices by default"
         },
         "data_description": {
-          "track_new_devices": "New devices are added to known_devices.yaml. When off, they are added with track: false and you enable the ones you want."
+          "track_new_devices": "When off (recommended), the tracker of each new device is created disabled and you enable the ones you want to follow."
         }
       }
     }
