@@ -1,0 +1,12 @@
+{
+  "domain": "meo_fiberchannel",
+  "name": "Meo fiberchannel",
+  "codeowners": ["@nuno-carvalho"],
+  "config_flow": true,
+  "documentation": "https://github.com/nuno-carvalho/HA-MEO_fgw_router",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/nuno-carvalho/HA-MEO_fgw_router/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
