@@ -101,6 +101,11 @@ A partir daí, sempre que esse dispositivo estiver ligado ao router, a pessoa fi
 
 <!-- Captura de ecrã: ![Pessoas](docs/images/person.png) -->
 
+<video src="https://github.com/user-attachments/assets/65d27643-7f20-486d-ae79-60c43943ef99" controls width="720"></video>
+<a href="https://github.com/user-attachments/assets/65d27643-7f20-486d-ae79-60c43943ef99">Watch the demo</a>   
+
+
+
 ### Opções
 
 Prima **Configurar** no cartão da integração para alterar:
