@@ -26,15 +26,6 @@ O Meo fiberchannel liga-se ao router por **telnet**, executa o comando `lan/dhcp
 
 Este projeto é um fork de **[queimadus/fgw_router](https://github.com/queimadus/fgw_router)**, de Bruno Maia (licença MIT), que faz o seguimento de dispositivos no MEO/Altice Fiber Gateway GR241AG através de um `device_tracker` configurado em YAML. Este fork transforma-o numa integração configurada pela interface e substitui o código original, que continua disponível no projeto de origem e no histórico deste repositório.
 
-O código está em [`custom_components/meo_fiberchannel`](custom_components/meo_fiberchannel):
-
-| Ficheiro | Função |
-|---|---|
-| `router.py` | Cliente telnet, autenticação e leitura da tabela DHCP |
-| `coordinator.py` | Consulta o router no intervalo configurado |
-| `device_tracker.py` | Cria uma entidade de seguimento por dispositivo |
-| `config_flow.py` | Ecrãs de configuração, opções e nova autenticação |
-| `brand/` | Ícone mostrado no Home Assistant |
 
 ## Requisitos
 
@@ -77,8 +68,8 @@ A instalação é feita através do **Marketplace** do Home Assistant:
 Depois da configuração, a integração lista todos os dispositivos ligados ao router. Por omissão as entidades de cada dispositivo ficam **desativadas**; ative apenas as que quer seguir:
 
 1. Abra a integração **Meo fiberchannel** (*Definições > Dispositivos e serviços*). Aparece a lista de endereços MAC dos dispositivos ligados ao router.
-2. Selecione o dispositivo pretendido e escolha **Editar**. Pode dar-lhe um **nome**, definir a **área** e adicionar **etiquetas**.
-3. Na página do dispositivo, na secção **Diagnóstico**, aparece **1 entidade desativada**. Abra-a e **ative-a**.
+2. Selecione o dispositivo pretendido e escolha **Editar**. Pode dar-lhe um **nome**, definir a **área** e adicionar **etiquetas/tags**.
+3. Abrindo o dispositivo, na secção **Diagnóstico**, aparece **1 entidade desativada**. Abra-a e **ative-a**.
 
 A entidade passa a mostrar **home** quando o dispositivo está ligado ao router e **not_home** quando não está.
 
@@ -105,11 +96,6 @@ Prima **Configurar** no cartão da integração para alterar:
 - **Intervalo de atualização** (minutos, 1–60; por omissão 2).
 - **Ativar novos dispositivos por omissão** – quando ativo, as entidades dos dispositivos novos são criadas já ativadas, em vez de desativadas. Por omissão está desligado, para só seguir o que escolher.
 
-## Ícone
-
-O ícone está em [`custom_components/meo_fiberchannel/brand`](custom_components/meo_fiberchannel/brand) (`icon.png` e `icon@2x.png`). O Home Assistant **2026.3** e posteriores carregam o ícone de uma integração a partir desta pasta, pelo que o ícone do Meo fiberchannel aparece ao adicionar a integração, na página *Dispositivos e serviços* e no cartão da integração, sem qualquer passo extra. Em versões mais antigas é mostrado um ícone genérico; a integração funciona da mesma forma.
-
-<!-- Captura de ecrã: ![Cartão da integração](docs/images/integration-card.png) -->
 
 ## Resolução de problemas
 
