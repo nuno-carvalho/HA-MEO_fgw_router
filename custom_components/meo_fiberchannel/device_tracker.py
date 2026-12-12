@@ -50,11 +50,15 @@ class MeoDeviceTracker(CoordinatorEntity[MeoFiberchannelCoordinator], ScannerEnt
 
     @property
     def entity_registry_enabled_default(self) -> bool:
-        """Enable new devices automatically only if the user asked for it."""
+        """Entities start disabled; the user enables the ones to follow.
+
+        The base class enables the entity when another integration already
+        knows the MAC. That would create devices for this config entry while
+        it is being added, and Home Assistant would then show its "devices
+        found" dialog. Starting everything disabled avoids that.
+        """
         options = self.coordinator.config_entry.options
-        if options.get(CONF_TRACK_NEW_DEVICES, DEFAULT_TRACK_NEW_DEVICES):
-            return True
-        return super().entity_registry_enabled_default
+        return bool(options.get(CONF_TRACK_NEW_DEVICES, DEFAULT_TRACK_NEW_DEVICES))
 
     @property
     def mac_address(self) -> str:

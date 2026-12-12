@@ -24,6 +24,7 @@ from homeassistant.helpers.selector import (
 from .const import (
     CONF_SCAN_INTERVAL,
     CONF_TRACK_NEW_DEVICES,
+    DEFAULT_HOST,
     DEFAULT_PORT,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_TRACK_NEW_DEVICES,
@@ -101,7 +102,9 @@ class MeoFiberchannelConfigFlow(ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_HOST, default=user_input.get(CONF_HOST, "")): str,
+                vol.Required(
+                    CONF_HOST, default=user_input.get(CONF_HOST, DEFAULT_HOST)
+                ): str,
                 vol.Required(
                     CONF_PORT, default=user_input.get(CONF_PORT, DEFAULT_PORT)
                 ): vol.All(vol.Coerce(int), vol.Range(min=1, max=65535)),
