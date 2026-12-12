@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meo fiberchannel",
+        "description": "Connect to the router's telnet interface.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The router at {host} rejected the saved login. Enter the current credentials.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the router. Check the IP and port, and that telnet is enabled.",
+      "invalid_auth": "Invalid username or password.",
+      "invalid_response": "The router answered, but the DHCP table could not be read.",
+      "unknown": "Unexpected error. Check the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This router is already configured.",
+      "reauth_successful": "Re-authentication successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Meo fiberchannel options",
+        "data": {
+          "scan_interval": "Update interval (minutes)",
+          "track_new_devices": "Track new devices by default"
+        },
+        "data_description": {
+          "track_new_devices": "New devices are added to known_devices.yaml. When off, they are added with track: false and you enable the ones you want."
+        }
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@
   Deteção de presença no Home Assistant através da tabela DHCP de um router de fibra MEO / Altice.
 </p>
 
-> **Estado: beta – procuram-se testadores.** Esta integração é recente e foi pouco testada. Se algo falhar, ou se tiver uma ideia, por favor [abra uma issue](https://github.com/nuno-carvalho/HA-MEO_fgw_router/issues). Veja [Reportar problemas](#reportar-problemas) para saber o que incluir.
+> **Estado: beta – procuram-se testadores.** Esta integração é recente. Foi testada automaticamente contra um router simulado e o Home Assistant 2026.10, mas ainda não em muitos routers reais. Se algo falhar, ou se tiver uma ideia, por favor [abra uma issue](https://github.com/nuno-carvalho/HA-MEO_fgw_router/issues). Veja [Reportar problemas](#reportar-problemas) para saber o que incluir.
 
 ## O que faz
 
@@ -24,7 +24,7 @@ O Meo fiberchannel liga-se ao router por **telnet**, executa o comando `lan/dhcp
 
 ## Código-fonte e créditos
 
-Este projeto é um fork de **[queimadus/fgw_router](https://github.com/queimadus/fgw_router)**, de Bruno Maia (licença MIT), que faz o seguimento de dispositivos no MEO/Altice Fiber Gateway GR241AG através de um `device_tracker` configurado em YAML. Este fork transforma-o numa integração configurada pela interface.
+Este projeto é um fork de **[queimadus/fgw_router](https://github.com/queimadus/fgw_router)**, de Bruno Maia (licença MIT), que faz o seguimento de dispositivos no MEO/Altice Fiber Gateway GR241AG através de um `device_tracker` configurado em YAML. Este fork transforma-o numa integração configurada pela interface e substitui o código original, que continua disponível no projeto de origem e no histórico deste repositório.
 
 O código está em [`custom_components/meo_fiberchannel`](custom_components/meo_fiberchannel):
 
@@ -61,15 +61,17 @@ A instalação é feita através do **Marketplace** do Home Assistant:
 
    | Campo | Descrição |
    |---|---|
-   | IP do router | Endereço do router, por exemplo `192.168.1.254` |
-   | Login | Utilizador de telnet |
-   | Palavra-passe | Palavra-passe de telnet |
-   | Intervalo de atualização | Minutos entre consultas (por omissão **2**) |
+   | Host | Endereço IP do router, por exemplo `192.168.1.254` |
+   | Port | Porta de telnet (por omissão **23**) |
+   | Username | Utilizador de telnet (sugestão: `meo`) |
+   | Password | Palavra-passe de telnet |
+
+   O intervalo de atualização começa nos **2 minutos** e pode ser alterado depois em [Opções](#opções).
 
    ![Formulário de configuração](docs/images/HA-Meo-Add_Router.png)
 
 3. O Home Assistant testa a ligação. Se falhar, verá uma destas mensagens:
-   *Não foi possível ligar ao router*, *Login ou palavra-passe inválidos* ou *O router respondeu, mas não foi possível ler a tabela DHCP*.
+   *Não foi possível ligar ao router*, *Utilizador ou palavra-passe inválidos* ou *O router respondeu, mas não foi possível ler a tabela DHCP*.
 
 ### Escolher os dispositivos a seguir
 
@@ -93,7 +95,7 @@ Edite o ficheiro e coloque `track: true` nos dispositivos que lhe interessam, al
 
 Prima **Configurar** no cartão da integração para alterar:
 
-- **Intervalo de atualização** (minutos, 1–60).
+- **Intervalo de atualização** (minutos, 1–60; por omissão 2).
 - **Seguir novos dispositivos por omissão** – quando ativo, os dispositivos novos são escritos com `track: true` em vez de `false`.
 
 ## Ícone
@@ -105,7 +107,7 @@ O Home Assistant **2026.3** e posteriores carregam o ícone de uma integração 
 ## Resolução de problemas
 
 - **Não é possível ligar** – confirme o IP, e se o telnet está ativo no router e acessível a partir do equipamento onde corre o Home Assistant.
-- **Login ou palavra-passe inválidos** – use as credenciais de telnet, não a palavra-passe do Wi-Fi.
+- **Utilizador ou palavra-passe inválidos** – use as credenciais de telnet, não a palavra-passe do Wi-Fi.
 - **Não aparecem dispositivos** – confirme que o `track: true` está definido no `known_devices.yaml` e aguarde um intervalo de atualização.
 - **Nomes longos aparecem cortados** – o router limita os nomes a 20 caracteres.
 - Ative o registo de depuração para ver o que o router devolve:
