@@ -1,6 +1,6 @@
 {
   "domain": "meo_fiberchannel",
-  "name": "Meo fiberchannel",
+  "name": "Meo FiberChannel",
   "codeowners": ["@nuno-carvalho"],
   "config_flow": true,
   "documentation": "https://github.com/nuno-carvalho/HA-MEO_fgw_router",
